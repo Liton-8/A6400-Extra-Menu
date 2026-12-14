@@ -21,12 +21,12 @@
 </p>
 
 <p>
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 下載 A6400 V5.5.0-SELDv1 最新版</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.6-sker"><b>🛡️ V5.4.6-SKer（雙批次穩定版）</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 下載 A6400 V5.5.1-Hotfix 最新版</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal"><b>🛡️ V5.4.5（雙批次舊穩版）</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal"><b>📷 A6100 V5.3.2 Universal（S-Log/PP 解鎖）</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal"><b>👆 V5.2.7（最後支持選單觸控版）</b></a> &nbsp;|&nbsp;
   <a href="#-內置-10-款膠片模擬全家福對比"><b>🎨 10 款膠片樣片</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.5.0-seldv1/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip"><b>🩺 原廠色彩還原包</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.5.1-hotfix/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip"><b>🩺 原廠色彩還原包</b></a> &nbsp;|&nbsp;
   <a href="docs/V5.4.2-錄影與安全設定說明.md"><b>🎬 V5.4.2 錄影與安全指南</b></a> &nbsp;|&nbsp;
   <a href="skills/macos-install/SKILL.md"><b>🍎 macOS AI 一鍵刷機 Skill</b></a> &nbsp;|&nbsp;
   <a href="docs/部署與操作規範.md"><b>📖 安裝與排錯指南</b></a> &nbsp;|&nbsp;
@@ -36,11 +36,16 @@
 
 </div>
 
+> [!IMPORTANT]
+> **🙏 致歉與緊急修復版 [`V5.5.1-Hotfix`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.5.1-hotfix)（`package_id: 0100e3b18c3d1bac`）— 請所有 `V5.4.6-SKer` / `V5.5.0-SELDv1` 用戶儘速更新！**
+> - **誠摯致歉**：先前 `V5.4.6-SKer` 與 `V5.5.0-SELDv1` 因未處理 Sony A6400 關機再開機的 **WBI 休眠熱喚醒（Suspend-to-RAM）** 狀態，導致關機再開機後「膠片模擬 LUT」遭前次關機旗標鎖死而無法開啟（須拔電池冷重開）。這是我們測試覆蓋不足造成的疏失，在此向所有受影響的玩家致上最誠摯的歉意！
+> - **本版修復與更新內容**：
+>   1. **修復關機再開機「膠片模擬 LUT」鎖死無法開啟的嚴重 Bug**：主動開啟 LUT 時自動清除前次關機遺留之 `powering_off` 與 `lut_shutdown.lock` 並重啟 ISP 保活執行緒，同時 100% 保留關機原廠色彩還原保護。
+>   2. **新增「右滑喚出 LUT」觸控手勢（`LutSwipe_2019/2021.mod`，僅 `2.3 KB`）**：在拍攝介面從**螢幕右側向左滑**即可直接喚出 Sony 原廠透明 `ViewCreativeStyle` LUT 滾輪（MENU／回放介面自動避讓、零干擾原廠觸控對焦，實體長按快捷鍵維持可用）。
+>   3. **精簡移除「分頁圖示外觀」（`ModsTabLook`）**：減少 1 個 `libObj.so` 掛鉤，Tab 7 自動沿用原廠第 6 分頁圖示更清爽。
+
 > [!WARNING]
-> **✨ 最新正式版 [`V5.5.0-SELDv1`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.5.0-seldv1)（佳能級原生雙重曝光 ＋ 40% 半透明鬼影疊層 ＋ AF-C 同步 VSync 零閃爍）— ⚠️ 2019 早期出廠批次未實機驗證提示**
-> - **2021 出廠批次（FW 2.00）**：已完成完整冷開機與實拍驗收（雙重曝光 5 模式機身直出、40% 半透明鬼影 1:1 對位、AF-C 追焦零閃爍、EVF 切換、單次拍完自動切回關閉、靜音快門解鎖全過）。
-> - **⚠️ 2019 早期出廠批次（FW 2.00）尚未上機試驗**：`DoubleExp_2019.mod` 雖已完成零售版 2019 `libmpr.so`／`libObj.so` 偏移與 12B 前導逐字節靜態核驗，但**目前尚未在 2019 實體機上進行實機測試**！2019 批次玩家請謹慎評估，或優先使用 [`v5.4.6-sker`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.6-sker)；若測試遇任何異常，BootGuard 會自動保護，拔卡或 `--rollback` 即可安全回復原廠，歡迎開 Issue 回報實測結果。
-> - **雙重曝光已知說明**：成片為 `1616×1080` 機身直出清晰預覽（因保留原廠 6000×4000 EXIF 標記暫不支援回放放大）；僅支援 JPEG / RAW+JPEG；鬼影初現瞬間因黑屏／自動檢視過渡會輕閃 2 下，AF-C 追焦與 EVF 全程不閃。
+> **⚠️ 2019 早期出廠批次（FW 2.00）未實機驗證提示**：`DoubleExp_2019.mod` 與 `LutSwipe_2019.mod` 雖已完成零售版 2019 `libmpr.so`／`libObj.so` 偏移與前導逐字節靜態核驗，但**目前尚未在 2019 實體機上進行實機測試**！2019 批次玩家請謹慎評估；若測試遇任何異常，BootGuard 會自動保護，拔卡或 `--rollback` 即可安全回復原廠，歡迎開 Issue 回報實測結果。雙重曝光成片為 `1616×1080` 機身直出（暫不支援回放放大，僅支援 JPEG / RAW+JPEG）。
 
 > [!TIP]
 > **🍎 macOS 用戶免 Windows / 免 WSL2**：直接把 [`skills/macos-install/SKILL.md`](skills/macos-install/SKILL.md) 連結丟給你的 AI（Claude Code / Antigravity / Cursor / Codex / Hermes 等），讓 AI 幫你全自動拉取最新 Release、裝 `libusb`、卸載相機卷並完成刷機與 `--diag` 驗收（macOS 實機路徑致謝 `@wenxixixi-miao`）。

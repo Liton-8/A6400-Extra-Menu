@@ -21,12 +21,12 @@
 </p>
 
 <p>
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 Download A6400 V5.5.0-SELDv1</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.6-sker"><b>🛡️ V5.4.6-SKer (Dual-Batch Stable)</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 Download A6400 V5.5.1-Hotfix</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal"><b>🛡️ V5.4.5 (Legacy Stable)</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal"><b>📷 A6100 V5.3.2 Universal (S-Log/PP Unlock)</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal"><b>👆 V5.2.7 (Last Menu-Touch Version)</b></a> &nbsp;|&nbsp;
   <a href="#-built-in-10-film-simulations-family-showcase"><b>🎨 10 Film Showcase</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.5.0-seldv1/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip"><b>🩺 Stock Color Reset</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.5.1-hotfix/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip"><b>🩺 Stock Color Reset</b></a> &nbsp;|&nbsp;
   <a href="docs/V5.4.2-Video-and-Safety-Guide.en.md"><b>🎬 V5.4.2 Video & Safety Guide</b></a> &nbsp;|&nbsp;
   <a href="skills/macos-install/SKILL.md"><b>🍎 macOS AI Installer Skill</b></a> &nbsp;|&nbsp;
   <a href="docs/部署與操作規範.md"><b>📖 Docs & Guide</b></a> &nbsp;|&nbsp;
@@ -36,11 +36,16 @@
 
 </div>
 
+> [!IMPORTANT]
+> **🙏 Sincere Apology & Urgent Hotfix [`V5.5.1-Hotfix`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.5.1-hotfix) (`package_id: 0100e3b18c3d1bac`) — All `V5.4.6-SKer` & `V5.5.0-SELDv1` users please upgrade!**
+> - **Our Apology**: In `V5.4.6-SKer` and `V5.5.0-SELDv1`, the power-off restore guard did not account for Sony A6400's **WBI Suspend-to-RAM** warm wake cycle — causing `Film Sim LUT` to stay permanently locked out after flipping Power OFF → ON (until a battery pull). We sincerely apologize for missing this in our release testing!
+> - **What's Fixed & Improved in `V5.5.1-Hotfix`**:
+>   1. **Fixed WBI Power-Cycle LUT Lockout**: Opening `Film Sim LUT` after waking from power-off now automatically clears `powering_off` and `/tmp_bt/mods/lut_shutdown.lock` and restarts the ISP keepalive worker while keeping power-off stock ISP restoration 100% intact.
+>   2. **Added Right-Edge Swipe-Left LUT Summon (`LutSwipe_2019/2021.mod`, `2.3 KB`)**: Swipe left from the right edge of the Live View screen to immediately summon Sony's native transparent `ViewCreativeStyle` LUT wheel (auto-ignored in MENU/Playback, zero interference with Touch AF; physical long-press hotkeys remain supported).
+>   3. **Removed `ModsTabLook` ("Mods Tab Icon")**: Drops 1 unnecessary `libObj.so` hook; Tab 7 cleanly reuses Sony's stock 6th-tab icon.
+
 > [!WARNING]
-> **✨ Latest Official Release [`V5.5.0-SELDv1`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.5.0-seldv1) (Native In-Camera Double Exposure + 40% Ghost Overlay + Synchronous VSync AF-C 0-Flicker) — ⚠️ 2019 Early-Batch Hardware-Untested Notice**
-> - **2021 Factory Batch (FW 2.00)**: Fully verified on real camera cold boot (5-mode Double Exposure direct playback, 40% translucent 1:1 ghost overlay, zero-flicker AF-C tracking, EVF switching, single-shot auto-OFF, Silent Shutter Unlock).
-> - **⚠️ 2019 Early Batch (FW 2.00) NOT Yet Hardware-Tested**: `DoubleExp_2019.mod` offsets and 12-byte non-PC-relative prologues have been statically verified byte-for-byte against retail 2019 `libmpr.so` / `libObj.so`, but **have NOT yet been tested on a physical 2019 body**. 2019 owners should evaluate carefully or stay on [`v5.4.6-sker`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.6-sker); BootGuard auto-rollback + SD-pull stock boot protect all units, and 2019 test feedback via GitHub Issues is welcome!
-> - **Double Exposure Notes**: Output is a crisp `1616×1080` in-camera JPEG (stock 6000×4000 EXIF tags preserved, so in-camera playback zoom is currently disabled); works in JPEG / RAW+JPEG (pure RAW safely skipped); the ghost blinks briefly twice right after Shot #1 during Auto Review / blackout transition, then stays rock-solid with zero flicker during AF-C and EVF use.
+> **⚠️ 2019 Early Batch (FW 2.00) Hardware-Untested Notice**: `DoubleExp_2019.mod` and `LutSwipe_2019.mod` offsets and prologues have been statically verified byte-for-byte against retail 2019 `libmpr.so` / `libObj.so`, but **have NOT yet been tested on a physical 2019 body**. BootGuard auto-rollback + SD-pull stock boot protect all units, and 2019 test feedback via GitHub Issues is welcome! Double Exposure outputs a crisp `1616×1080` in-camera JPEG (JPEG / RAW+JPEG only; playback zoom disabled due to stock 6000×4000 EXIF tags).
 
 > [!TIP]
 > **🍎 macOS Users (No Windows / No WSL2)**: Hand [`skills/macos-install/SKILL.md`](skills/macos-install/SKILL.md) directly to your AI coding agent (Claude Code, Antigravity, Cursor, Codex, Hermes, etc.) to auto-fetch the latest release, install `libusb`, unmount Sony volumes, flash your camera, and verify `--diag` (macOS hardware path credited to `@wenxixixi-miao`).

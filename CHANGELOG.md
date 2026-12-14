@@ -4,6 +4,16 @@
 
 ---
 
+## [V5.5.1-Hotfix] - 2026-12-14（🙏 致歉並緊急修復 WBI 關機再開機 LUT 鎖死 Bug ＋ 新增「右滑喚出原廠 LUT 滾輪」手勢 ＋ 精簡移除分頁圖示外觀）
+
+- **🙏 誠摯致歉**：先前 `V5.4.6-SKer` 與 `V5.5.0-SELDv1` 引入的關機還原機制未處理 Sony A6400 關機再開機之 **WBI 休眠熱喚醒（Suspend-to-RAM）** 狀態，造成關機後再開機時記憶體內仍殘留 `LS->powering_off = 1` 與 `/tmp_bt/mods/lut_shutdown.lock`，致使「膠片模擬 LUT」遭鎖死無法開啟（須拔電池冷重開）。在此向所有受影響用戶致上誠摯歉意，請立即升級至本版！
+- **修復 WBI 休眠熱喚醒 LUT 鎖死（`film_sim_tab7.c`）**：使用者主動開啟「膠片模擬 LUT」時自動清除 `powering_off`、`unlink(LUT_SHUTDOWN_PATH)`、重置 `restore_registered = 0` 並重啟 ISP 保活執行緒，徹底根治關機再開機無法開啟 LUT 問題，同時 100% 保留關機原廠色彩還原。
+- **新增「右滑喚出 LUT」極致輕量觸控手勢（`lut_swipe.c` → `LutSwipe_2019/2021.mod`，僅 `2,320 B`）**：僅掛鉤 `HOOK_PRS`/`HOOK_REL`（0 OSD 繪製、0 `reloc_words`，Tab 7 預設自動開啟），在拍攝介面從**螢幕右側向左滑**即可直接喚出 Sony 原廠透明 `ViewCreativeStyle` LUT 滾輪（MENU／回放介面自動避讓、零干擾原廠觸控對焦，實體長按快捷鍵維持可用）。
+- **精簡移除「分頁圖示外觀」（`ModsTabLook`）**：減少 1 個 `libObj.so` 掛鉤，Tab 7 自動沿用原廠第 6 分頁圖示。
+- **建置資訊**：`package_id = 0100e3b18c3d1bac`，`a6400-film-boot-v15.tar = 201,656 B`（`196.93 KiB < 256 KiB`），`bootstrap_sha256 = a025db1d54280609...`。
+
+---
+
 ## [V5.5.0-SELDv1] - 2026-12-14（佳能級原生機身直出雙重曝光 ＋ 40% 半透明鬼影取景疊層 ＋ 同步 VSync 翻頁掛鉤 AF-C 零閃爍 ＋ EVF 支援｜⚠️ 2019 批次尚未實機測試）
 
 - **全新「雙重曝光（`DoubleExp_2019/2021.mod` ＋ `dexp_worker.elf`）」Tab 7 第 11 模組**：

@@ -311,6 +311,7 @@ static const char *tr_text(const char *s, int lang) {
     if (!ml_strcmp(s, "50% 輕微"))       return lang == LANG_ZH_CN ? "50% 轻微" : "50% Light";
     /* DoubleExp submenu labels & options */
     if (!ml_strcmp(s, "雙重曝光"))       return lang == LANG_ZH_CN ? "双重曝光" : "Double Exp";
+    if (!ml_strcmp(s, "右滑喚出 LUT"))   return lang == LANG_ZH_CN ? "右滑唤出 LUT" : "Swipe LUT";
     if (!ml_strcmp(s, "混合模式"))       return lang == LANG_ZH_CN ? "混合模式" : "Blend Mode";
     if (!ml_strcmp(s, "拍完行為"))       return lang == LANG_ZH_CN ? "拍完行为" : "After Shot";
     if (!ml_strcmp(s, "濾色"))           return lang == LANG_ZH_CN ? "滤色" : "Screen";
