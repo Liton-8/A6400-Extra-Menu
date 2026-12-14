@@ -2,6 +2,21 @@
 
 本文件記錄 **A6400 Extra-Menu** 各版本在 Sony ILCE-6400 / ILCE-6100 實機與主機端的功能演進、效能調校、重大問題修復與驗證紀錄。
 
+> **🧭 三條官方發佈路線**：
+> - **`V x.xx`（全功能正式主線）**：收錄完整 Tab 7 全模組（最新：`V5.5.1-Hotfix`）。
+> - **`V Test`（實驗嘗鮮分支）**：前沿高風險功能試作 Pre-release（最新：`V.Test 2`）。
+> - **`V Lite`（純 LUT 精簡線）**：只保留膠片模擬 LUT 相關模組，**後續僅更新與 LUT 膠片模擬相關的項目**（首發：`V Lite V1` / `v.lite-1`）。
+
+---
+
+## [V Lite V1] (`v.lite-1`) - 2026-12-15（🪶 全新「純膠片模擬 LUT 精簡線」首發！核心包瘦身 53.7%，僅 `93,346 B`）
+
+- **純粹聚焦膠片模擬 LUT（極致精簡 4 模組）**：
+  - 僅收錄 `FilmSimLUT.mod`（內建 10 款膠片＋SD 卡 `/A6400/LUT/*.bin`＋原廠透明 `ViewCreativeStyle` 7 格滾輪＋WBI 關機再開機鎖死修復）、`SD_LUT_Pack.mod`（濾鏡包切換）、`LutSwipe_2019/2021.mod`（拍攝畫面右側左滑直喚原廠 LUT 滾輪）與 `SafeReset.mod`（一鍵還原原廠 ISP 色彩）。
+  - 完整移除雙重曝光（`DoubleExp` + `dexp_worker.elf`）、快門音效（`ShutterSound` + 3 個 `.pcm` 檔）、10-bit 4:2:2（`Cine422`）、5GHz Wi-Fi、60fps 螢幕、靜音快門解鎖、螢幕校色（`DisplayCal`）、性能優化（`PerfFix`）與選單觸控，零多餘背景行程與音效干擾。
+  - 保留 **Option A 拔卡回原廠 / `A6400_OFF` 急停**、**BootGuard 雙次熔斷保護**與 **2019／2021 自動判別與未知版本安全降級**。
+- **建置資訊**：`package_id = 5874e23e8244ab91`，`a6400-film-boot-v15.tar = 93,346 B`（`91.16 KiB`），`bootstrap_sha256 = 1391f367a4d91f21...`。
+
 ---
 
 ## [V5.5.1-Hotfix] - 2026-12-14（🙏 致歉並緊急修復 WBI 關機再開機 LUT 鎖死 Bug ＋ 新增「右滑喚出原廠 LUT 滾輪」手勢 ＋ 精簡移除分頁圖示外觀）

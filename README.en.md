@@ -22,6 +22,8 @@
 
 <p>
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 Download A6400 V5.5.1-Hotfix</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.lite-1"><b>🪶 V Lite V1 (Pure LUT Edition)</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/wiki"><b>📚 Official Wiki</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal"><b>🛡️ V5.4.5 (Legacy Stable)</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal"><b>📷 A6100 V5.3.2 Universal (S-Log/PP Unlock)</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal"><b>👆 V5.2.7 (Last Menu-Touch Version)</b></a> &nbsp;|&nbsp;
@@ -43,6 +45,12 @@
 >   1. **Fixed WBI Power-Cycle LUT Lockout**: Opening `Film Sim LUT` after waking from power-off now automatically clears `powering_off` and `/tmp_bt/mods/lut_shutdown.lock` and restarts the ISP keepalive worker while keeping power-off stock ISP restoration 100% intact.
 >   2. **Added Right-Edge Swipe-Left LUT Summon (`LutSwipe_2019/2021.mod`, `2.3 KB`)**: Swipe left from the right edge of the Live View screen to immediately summon Sony's native transparent `ViewCreativeStyle` LUT wheel (auto-ignored in MENU/Playback, zero interference with Touch AF; physical long-press hotkeys remain supported).
 >   3. **Removed `ModsTabLook` ("Mods Tab Icon")**: Drops 1 unnecessary `libObj.so` hook; Tab 7 cleanly reuses Sony's stock 6th-tab icon.
+
+> [!NOTE]
+> **🧭 Three Official Release Tracks (see [Official Wiki](https://github.com/PCIEARIA/A6400-Extra-Menu/wiki))**
+> 1. **`V x.xx` (Full Mainline Track — current: [`v5.5.1-hotfix`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.5.1-hotfix))**: Full Tab 7 suite (Live Film LUTs, Native Double Exposure + Ghost Overlay, 3-Sound / SD WAV Shutter, Cine 10-bit 4:2:2, Silent Shutter Unlock, UI 60fps, DisplayCal, 5GHz Wi-Fi, etc.).
+> 2. **`V Test` (Experimental Track — current: [`v.test-2`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.test-2))**: High-risk / cutting-edge Pre-release experiments for advanced testers only.
+> 3. **`V Lite` (Pure LUT Track — current: [`v.lite-1`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.lite-1) ⭐ NEW)**: **Contains ONLY Film Simulation LUT features** (`FilmSimLUT` + `SD_LUT_Pack` + right-edge `LutSwipe` + `SafeReset`). Over 55% smaller (`91 KB` boot bundle), zero audio/video/double-exposure/overclock hooks — **future updates on this track will exclusively focus on LUT film simulation**!
 
 > [!WARNING]
 > **⚠️ 2019 Early Batch (FW 2.00) Hardware-Untested Notice**: `DoubleExp_2019.mod` and `LutSwipe_2019.mod` offsets and prologues have been statically verified byte-for-byte against retail 2019 `libmpr.so` / `libObj.so`, but **have NOT yet been tested on a physical 2019 body**. BootGuard auto-rollback + SD-pull stock boot protect all units, and 2019 test feedback via GitHub Issues is welcome! Double Exposure outputs a crisp `1616×1080` in-camera JPEG (JPEG / RAW+JPEG only; playback zoom disabled due to stock 6000×4000 EXIF tags).

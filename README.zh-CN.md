@@ -22,6 +22,8 @@
 
 <p>
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 下载 A6400 V5.5.1-Hotfix 最新版</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.lite-1"><b>🪶 V Lite V1（纯 LUT 精简版）</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/wiki"><b>📚 官方 Wiki 百科</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal"><b>🛡️ V5.4.5（双批次旧稳版）</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal"><b>📷 A6100 V5.3.2 Universal（S-Log/PP 解锁）</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal"><b>👆 V5.2.7（最后支持菜单触控版）</b></a> &nbsp;|&nbsp;
@@ -43,6 +45,12 @@
 >   1. **修复关机再开机「胶片模拟 LUT」锁死无法打开的严重 Bug**：主动开启 LUT 时自动清除上次关机遗留的 `powering_off` 与 `lut_shutdown.lock` 并重启 ISP 保活线程，同时 100% 保留关机原厂色彩还原保护。
 >   2. **新增「右滑唤出 LUT」触控手势（`LutSwipe_2019/2021.mod`，仅 `2.3 KB`）**：在拍摄界面从**屏幕右侧向左滑**即可直接唤出 Sony 原厂透明 `ViewCreativeStyle` LUT 滚轮（MENU／回放界面自动避让、零干扰原厂触控对焦，实体长按快捷键维持可用）。
 >   3. **精简移除「分页图标外观」（`ModsTabLook`）**：减少 1 个 `libObj.so` 挂钩，Tab 7 自动沿用原厂第 6 分页图标更清爽。
+
+> [!NOTE]
+> **🧭 项目三条发布路线说明（详见 [官方 Wiki](https://github.com/PCIEARIA/A6400-Extra-Menu/wiki)）**
+> 1. **`V x.xx`（全功能正式主线，现任 [`v5.5.1-hotfix`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.5.1-hotfix)）**：收录完整 Tab 7 全套扩展模组（胶片模拟 LUT、双重曝光鬼影、3 声快门／SD WAV、10-bit 4:2:2、静音快门解锁、UI 60fps、屏幕校色、5GHz Wi-Fi 等）。
+> 2. **`V Test`（实验尝鲜分支，现任 [`v.test-2`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.test-2)）**：高风险或前沿实验功能试作（Pre-release），仅供进阶玩家测试反馈，不作为日常稳定版。
+> 3. **`V Lite`（纯 LUT 精简线，现任 [`v.lite-1`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.lite-1) ⭐ 全新上线）**：**只保留与胶片模拟 LUT 相关的功能**（`FilmSimLUT` + `SD_LUT_Pack` + `LutSwipe` 右滑唤出 + `SafeReset`），核心包瘦身超过 55%（仅 `91 KB`），完全不加载双重曝光／快门音效／录像／屏幕超频等模组；**本路线后续也只更新与 LUT 胶片模拟相关的项目**，最适合只要直出胶片色彩、追求极致纯净与稳定的摄影师！
 
 > [!WARNING]
 > **⚠️ 2019 早期出厂批次（FW 2.00）未实机验证提示**：`DoubleExp_2019.mod` 与 `LutSwipe_2019.mod` 虽已完成零售版 2019 `libmpr.so`／`libObj.so` 偏移与前导逐字节静态核验，但**目前尚未在 2019 实体机上进行实机测试**！2019 批次玩家请谨慎评估；若测试遇任何异常，BootGuard 会自动保护，拔卡或 `--rollback` 即可安全恢复原厂，欢迎开 Issue 反馈实测结果。双重曝光成片为 `1616×1080` 机身直出（暂不支持回放放大，仅支持 JPEG / RAW+JPEG）。
