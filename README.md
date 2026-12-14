@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/Target-ILCE--6400%20FW%202.00%20(2019%2F2021)-0ea5e9?style=flat-square" alt="Target A6400" />
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal"><img src="https://img.shields.io/badge/A6100%20Upgraded-V5.3.2%20Universal%20(S--Log%2FPP)-14b8a6?style=flat-square" alt="A6100 V5.3.2 Universal" /></a>
   <img src="https://img.shields.io/badge/Mode-100%25%20RAM--Only%20Safe-10b981?style=flat-square" alt="RAM-Only" />
-  <a href="#-社群交流群"><img src="https://img.shields.io/badge/QQ%20%E4%BA%A4%E6%B5%81%E7%BE%A4-297205822-12b7f5?style=flat-square&logo=tencentqq&logoColor=white" alt="QQ 交流群 297205822" /></a>
+  <a href="#-社群交流群"><img src="https://img.shields.io/badge/QQ%20%E4%BA%A4%E6%B5%81%E7%BE%A4-1067950967-12b7f5?style=flat-square&logo=tencentqq&logoColor=white" alt="QQ 交流群 1067950967" /></a>
   <a href="https://github.com/sponsors/PCIEARIA"><img src="https://img.shields.io/github/sponsors/PCIEARIA?label=Sponsor&logo=githubsponsors&color=ea4aaa&style=flat-square" alt="GitHub Sponsors" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-6366f1?style=flat-square" alt="License" /></a>
 </p>
@@ -229,7 +229,7 @@ sh v5-tab7/tools/build_tab7.sh
 
 歡迎加入官方 QQ 交流群，分享膠片樣片、交流自訂 `.cube` LUT、回報測試進度與安裝排錯：
 
-- **QQ 交流群號**：`297205822`
+- **QQ 交流群號**：`1067950967`
 - **入群密碼（驗證問題答案）**：`PCIE0701`
 
 ---

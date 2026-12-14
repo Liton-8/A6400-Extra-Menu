@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/Target-ILCE--6400%20FW%202.00%20(2019%2F2021)-0ea5e9?style=flat-square" alt="Target A6400" />
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal"><img src="https://img.shields.io/badge/A6100%20Upgraded-V5.3.2%20Universal%20(S--Log%2FPP)-14b8a6?style=flat-square" alt="A6100 V5.3.2 Universal" /></a>
   <img src="https://img.shields.io/badge/Mode-100%25%20RAM--Only%20Safe-10b981?style=flat-square" alt="RAM-Only" />
-  <a href="#-community-qq-group"><img src="https://img.shields.io/badge/QQ%20Group-297205822-12b7f5?style=flat-square&logo=tencentqq&logoColor=white" alt="QQ Group 297205822" /></a>
+  <a href="#-community-qq-group"><img src="https://img.shields.io/badge/QQ%20Group-1067950967-12b7f5?style=flat-square&logo=tencentqq&logoColor=white" alt="QQ Group 1067950967" /></a>
   <a href="https://github.com/sponsors/PCIEARIA"><img src="https://img.shields.io/github/sponsors/PCIEARIA?label=Sponsor&logo=githubsponsors&color=ea4aaa&style=flat-square" alt="GitHub Sponsors" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-6366f1?style=flat-square" alt="License" /></a>
 </p>
@@ -214,7 +214,7 @@ sh v5-tab7/tools/build_tab7.sh
 
 Join our official QQ community group to share film samples, custom `.cube` LUTs, test feedback, and installation help:
 
-- **QQ Group**: `297205822`
+- **QQ Group**: `1067950967`
 - **Passcode**: `PCIE0701`
 
 ---
