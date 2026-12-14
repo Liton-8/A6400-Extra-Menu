@@ -151,9 +151,9 @@
 
 ### 機身直出實拍樣片
 
-| 逆光花卉與藍天（含底片光暈） | 日光卷雲與高光柔焦 |
-| :---: | :---: |
-| <img src="docs/images/sample-bougainvillea-sky.jpg" alt="Sony A6400 機內套色直出樣片：逆光花卉與藍天" width="420"> | <img src="docs/images/sample-clouds-sunlight.jpg" alt="Sony A6400 機內套色直出樣片：日光卷雲" width="420"> |
+| 逆光花卉與藍天（含底片光暈） | 日光卷雲與高光柔焦 | V5.5.0-SELDv1 機內原生雙重曝光直出（40% 鬼影對位） |
+| :---: | :---: | :---: |
+| <img src="docs/images/sample-bougainvillea-sky.jpg" alt="Sony A6400 機內套色直出樣片：逆光花卉與藍天" width="280"> | <img src="docs/images/sample-clouds-sunlight.jpg" alt="Sony A6400 機內套色直出樣片：日光卷雲" width="280"> | <img src="docs/images/sample-double-exposure-v550.jpg" alt="Sony A6400 V5.5.0-SELDv1 機內原生雙重曝光直出實拍樣片" width="280"> |
 
 ---
 
@@ -166,16 +166,20 @@
 
 ---
 
-## 🕰️ 歷史版本演進與外觀對照（V0 → V5.3.0）
+## 🕰️ 歷史版本演進與外觀對照（V0 → V5.5.0-SELDv1）
 
 <details>
-<summary><b>點擊展開：V0 → V5.3.0 Universal 完整版本演進與實機數據</b></summary>
+<summary><b>點擊展開：V0 → V5.5.0-SELDv1 完整版本演進與實機數據</b></summary>
 
 <br>
 
 | 版本 | 重點里程碑與數據 |
 | :--- | :--- |
-| **V5.3.0 Universal（最新）**<br>`package=0041dbe4309cc1c8` | 純淨 8 模組 Tab 7（維持 Sony 原廠觸控）：`UI 60fps 加速`、`DisplayCal` VPH 螢幕 5 檔校色、V4.3 連拍三聲快門（`180/95ms`）、自選 LUT 快捷鍵與 18 格 SD LUT、5 點全管線 ISP 保活、5GHz Wi-Fi、`螢幕 60fps`、`boot.guard`，2019/2021 通用。 |
+| **[V5.5.0-SELDv1](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.5.0-seldv1)（最新）**<br>`package=8fb83e3586d9e503` | 11 模組 Tab 7：新增 **佳能級原生機身雙重曝光（5 模式直出 `1616×1080 Q=92`）＋ 40% 半透明鬼影疊層 ＋ 同步 VSync 翻頁掛鉤（AF-C 60fps 零閃爍、EVF 正常）**；2021 實機全過驗收（⚠️ 2019 早期批次靜態對齊尚未實機測試）。 |
+| **[V5.4.6-SKer](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.6-sker)（雙批次穩定基線）**<br>`package=611b0deff6fa9cb4` | 新增 **`SilentShutterUnlock` 靜音快門解鎖**（解鎖 PP / 相片效果 / HDR·DRO / 多框降噪 / Auto·SCN，保留閃光燈安全灰顯）＋ 合入 PR #35 關機原廠 ISP 還原加固 ＋ 三語 10-bit 4:2:2 指南。 |
+| **V5.4.4 – V5.4.5 Universal**<br>`cb4c53d1` / `b594a73f` | SD `/SOUNDS/` 5 槽免轉碼 `.wav` 自訂快門音（統一 Priority=2 零漏響）、過片模式單／連拍門控、FastBoot 極速開機、Issue #34 關機 Hook 保活與防抖鎖存熱修。 |
+| **V5.4.2 Universal**<br>`package=f69d9122ba282cf7` | 新增 `Cine422` 電影 10-bit 4:2:2（4K/1080p 自動連動防綠屏）、拔卡回原廠 ＋ `A6400_OFF` 急停、`SafeReset` 一鍵安全復位。 |
+| **V5.3.0 Universal**<br>`package=0041dbe4309cc1c8` | 純淨 8 模組 Tab 7（維持 Sony 原廠觸控）：`UI 60fps 加速`、`DisplayCal` VPH 螢幕 5 檔校色、V4.3 連拍三聲快門（`180/95ms`）、自選 LUT 快捷鍵與 18 格 SD LUT、5 點全管線 ISP 保活、5GHz Wi-Fi、`螢幕 60fps`、`boot.guard`，2019/2021 通用。 |
 | **[V5.2.7 Universal](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal)（最後支持選單觸控版）**<br>`package=ac3da60cc74f5cf1` | **最後一個內建「選單全觸控（MTF2 v3）」的版本**；含長按 `MENU` 一鍵召喚透明 LUT、5 點全管線 ISP 保活與半按快門自動鎖定、純 RAM `5GHz Wi-Fi`、`螢幕 60fps` 與關機還原防 `CamShadow`。 |
 | **V4.3 SLEM (`hany`)**<br>`With Touch / With no Touch` + `Sound Lite` | 哈蘇 2×2 田字格浮層選單、SD 卡永久「套色相冊」（16 槽位 RAM 秒開 + EXIF 自動轉正）、雙重曝光 1.7MP 防 OOM、開機包 `gzip` 瘦身 52%，並收錄 Sound Lite 純淨快門音分支。 |
 | **V4.1 – V4.2.1 SLEM** | 100% 保留原廠回看相簿（`▶`）＋ `240×160` 零閃屏即時預覽、`12MP 超清`、雙重曝光與原生 MENU 觸控（MTF2）。 |
@@ -202,7 +206,7 @@
 
 ## 🛠️ 本地測試與原始碼編譯
 
-**V5.3.0 Universal（Tab 7 原生 8 模組）完整源碼現已開源於 [`v5-tab7/`](v5-tab7/)**（包含 `core_qemu.c`、8 個 `.mod`、`sd_raw_reader.h`、`cube2a6400.py`、色彩還原與打包腳本），免 Sony 原廠二進位即可用 Zig 從源碼重現編譯；主機端測試僅在暫存目錄運作，**不會連接相機、修改記憶體或掛載 SD 卡**：
+**V5.5.0-SELDv1（Tab 7 原生 11 模組）核心源碼現已同步開源於 [`v5-tab7/`](v5-tab7/)**（包含 `core_qemu.c`、`double_exp.c`、`dexp_worker.cpp`、`silent_shutter_unlock.c`、`cine422.c`、`safe_reset.c`、`film_sim_tab7.c`、`shutter_sound.c`、`sd_raw_reader.h`、`cube2a6400.py`、色彩還原與打包腳本），免 Sony 原廠二進位即可用 Zig 從源碼重現編譯；主機端測試僅在暫存目錄運作，**不會連接相機、修改記憶體或掛載 SD 卡**：
 
 ```sh
 git clone https://github.com/PCIEARIA/A6400-Extra-Menu.git

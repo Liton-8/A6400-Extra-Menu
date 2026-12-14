@@ -145,22 +145,26 @@
 
 ### Straight-Out-of-Camera Samples
 
-| Backlit Flowers & Blue Sky (with Halation) | Sunlit Cirrus Clouds & Highlight Bloom |
-| :---: | :---: |
-| <img src="docs/images/sample-bougainvillea-sky.jpg" alt="Sony A6400 film sample: flowers and sky" width="420"> | <img src="docs/images/sample-clouds-sunlight.jpg" alt="Sony A6400 film sample: sunlit clouds" width="420"> |
+| Backlit Flowers & Blue Sky (with Halation) | Sunlit Cirrus Clouds & Highlight Bloom | V5.5.0-SELDv1 Native Double Exposure SOOC (40% Ghost) |
+| :---: | :---: | :---: |
+| <img src="docs/images/sample-bougainvillea-sky.jpg" alt="Sony A6400 film sample: flowers and sky" width="280"> | <img src="docs/images/sample-clouds-sunlight.jpg" alt="Sony A6400 film sample: sunlit clouds" width="280"> | <img src="docs/images/sample-double-exposure-v550.jpg" alt="Sony A6400 V5.5.0-SELDv1 native in-camera double exposure sample" width="280"> |
 
 ---
 
-## 🕰️ Version Evolution & Community Ports (V0 → V5.3.0)
+## 🕰️ Version Evolution & Community Ports (V0 → V5.5.0-SELDv1)
 
 <details>
-<summary><b>Expand: V0 → V5.3.0 Universal Release History & Benchmarks</b></summary>
+<summary><b>Expand: V0 → V5.5.0-SELDv1 Release History & Benchmarks</b></summary>
 
 <br>
 
 | Version | Milestones & Measurements |
 | :--- | :--- |
-| **V5.3.0 Universal (Latest)**<br>`package=0041dbe4309cc1c8` | Clean 8-module Tab 7 (100% stock Sony touch): `UI 60fps Boost`, `DisplayCal` VPH 5-preset LCD calibration, V4.3 continuous-burst 3-sound shutter (`180/95ms`), customizable LUT hotkeys & 18-slot SD LUTs, 5-point ISP keepalive, 5GHz Wi-Fi, 60fps LCD, `boot.guard`, 2019/2021 universal. |
+| **[V5.5.0-SELDv1](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.5.0-seldv1) (Latest)**<br>`package=8fb83e3586d9e503` | 11-module Tab 7: adds **Canon-grade Native In-Camera Double Exposure (5 blend modes, `1616×1080 Q=92`) + 40% Translucent Ghost Overlay + Synchronous VSync OSD Commit Hook (0-flicker 60fps AF-C & EVF)**; verified on 2021 hardware (⚠️ 2019 early batch static-aligned, untested). |
+| **[V5.4.6-SKer](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.6-sker) (Dual-Batch Stable)**<br>`package=611b0deff6fa9cb4` | Adds **`SilentShutterUnlock`** (unlocks PP / Picture Effect / HDR·DRO / MFNR / Auto·SCN while keeping stock flash safety) + PR #35 Power-Off ISP Restore Hardening + trilingual 10-bit 4:2:2 guide. |
+| **V5.4.4 – V5.4.5 Universal**<br>`cb4c53d1` / `b594a73f` | 5-slot SD `/SOUNDS/` `.wav` custom shutter sounds (unified Priority=2), drive-mode single/burst gating, FastBoot startup, Issue #34 power-off hook keepalive & debounce race hotfix. |
+| **V5.4.2 Universal**<br>`package=f69d9122ba282cf7` | Adds `Cine422` 10-bit 4:2:2 (auto 4K/1080p green-screen guard), No-SD Stock Boot + `A6400_OFF` killswitch, and `SafeReset` one-click restore. |
+| **V5.3.0 Universal**<br>`package=0041dbe4309cc1c8` | Clean 8-module Tab 7 (100% stock Sony touch): `UI 60fps Boost`, `DisplayCal` VPH 5-preset LCD calibration, V4.3 continuous-burst 3-sound shutter (`180/95ms`), customizable LUT hotkeys & 18-slot SD LUTs, 5-point ISP keepalive, 5GHz Wi-Fi, 60fps LCD, `boot.guard`, 2019/2021 universal. |
 | **[V5.2.7 Universal](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal) (Last Menu-Touch Version)**<br>`package=ac3da60cc74f5cf1` | **Last release with built-in Menu Touch (`MTF2 v3`)**; includes long-press `MENU` transparent LUT summon, 5-point ISP keepalive & half-press shutter auto-lock, RAM-only 5GHz Wi-Fi, 60fps rear LCD, and `CamShadow` power-off restoration. |
 | **V4.3 SLEM (`hany`)**<br>`With Touch / With no Touch` + `Sound Lite` | Hasselblad-style 2×2 touch grid, persistent SD LUT Gallery (16-slot RAM LRU cache + EXIF rotation), 1.7MP Double Exposure, 52% smaller `gzip` boot bundle, plus Sound Lite branch. |
 | **V4.1 – V4.2.1 SLEM** | 100% preserved stock Sony playback (`▶`) + `240×160` native preview popup, `12MP Ultra`, Double Exposure, and MTF2 native menu touch. |
@@ -187,7 +191,7 @@
 
 ## 🛠️ Local Build & Host Tests
 
-**The full V5.3.0 Universal (Tab 7 native 8-module) source tree is now open-sourced under [`v5-tab7/`](v5-tab7/)** (`core_qemu.c`, all 8 `.mod` modules, `sd_raw_reader.h`, `cube2a6400.py`, factory color reset, and packaging scripts), reproducible with Zig without any Sony proprietary binaries. Host tests run strictly on synthetic data in temp directories — **never connecting to a camera or SD card**:
+**The core V5.5.0-SELDv1 (Tab 7 native 11-module) source tree is open-sourced under [`v5-tab7/`](v5-tab7/)** (`core_qemu.c`, `double_exp.c`, `dexp_worker.cpp`, `silent_shutter_unlock.c`, `cine422.c`, `safe_reset.c`, `film_sim_tab7.c`, `shutter_sound.c`, `sd_raw_reader.h`, `cube2a6400.py`, factory color reset, and packaging scripts), reproducible with Zig without any Sony proprietary binaries. Host tests run strictly on synthetic data in temp directories — **never connecting to a camera or SD card**:
 
 ```sh
 git clone https://github.com/PCIEARIA/A6400-Extra-Menu.git

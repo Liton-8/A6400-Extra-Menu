@@ -44,6 +44,8 @@ APPROVED_IMAGES = {
         '99a9e22773d461136cac88fc4957539c2fa9ff2a99b40fb1f0712a5e974285e8',
     'docs/images/a6400-faq.png':
         'b565f989738f693116a6800c8a2fce34b8d0908bd0946bfdd8c85e4911ef4ac6',
+    'docs/images/sample-double-exposure-v550.jpg':
+        'fdf624fe450184760e2b2eb757e2ca1a98ba236373d2d3dca08185a96c390e6d',
 }
 FORBIDDEN_SUFFIXES = {
     '.elf', '.so', '.dylib', '.o', '.a', '.bin', '.dump', '.req',
