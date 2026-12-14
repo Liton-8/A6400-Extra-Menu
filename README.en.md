@@ -21,8 +21,9 @@
 </p>
 
 <p>
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 Download A6400 V5.4.4</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.1-a6100-universal"><b>📷 A6100 V5.3.1 Universal (2019+2021 Upgraded)</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 Download A6400 V5.5.0-SELDv1</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.6-sker"><b>🛡️ V5.4.6-SKer (Dual-Batch Stable)</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal"><b>📷 A6100 V5.3.2 Universal (S-Log/PP Unlock)</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal"><b>👆 V5.2.7 (Last Menu-Touch Version)</b></a> &nbsp;|&nbsp;
   <a href="#-built-in-10-film-simulations-family-showcase"><b>🎨 10 Film Showcase</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.4.4-universal/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip"><b>🩺 Stock Color Reset</b></a> &nbsp;|&nbsp;
@@ -34,6 +35,12 @@
 </p>
 
 </div>
+
+> [!WARNING]
+> **✨ Latest Official Release [`V5.5.0-SELDv1`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.5.0-seldv1) (Native In-Camera Double Exposure + 40% Ghost Overlay + Synchronous VSync AF-C 0-Flicker) — ⚠️ 2019 Early-Batch Hardware-Untested Notice**
+> - **2021 Factory Batch (FW 2.00)**: Fully verified on real camera cold boot (5-mode Double Exposure direct playback, 40% translucent 1:1 ghost overlay, zero-flicker AF-C tracking, EVF switching, single-shot auto-OFF, Silent Shutter Unlock).
+> - **⚠️ 2019 Early Batch (FW 2.00) NOT Yet Hardware-Tested**: `DoubleExp_2019.mod` offsets and 12-byte non-PC-relative prologues have been statically verified byte-for-byte against retail 2019 `libmpr.so` / `libObj.so`, but **have NOT yet been tested on a physical 2019 body**. 2019 owners should evaluate carefully or stay on [`v5.4.6-sker`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.6-sker); BootGuard auto-rollback + SD-pull stock boot protect all units, and 2019 test feedback via GitHub Issues is welcome!
+> - **Double Exposure Notes**: Output is a crisp `1616×1080` in-camera JPEG (stock 6000×4000 EXIF tags preserved, so in-camera playback zoom is currently disabled); works in JPEG / RAW+JPEG (pure RAW safely skipped); the ghost blinks briefly twice right after Shot #1 during Auto Review / blackout transition, then stays rock-solid with zero flicker during AF-C and EVF use.
 
 > [!TIP]
 > **🍎 macOS Users (No Windows / No WSL2)**: Hand [`skills/macos-install/SKILL.md`](skills/macos-install/SKILL.md) directly to your AI coding agent (Claude Code, Antigravity, Cursor, Codex, Hermes, etc.) to auto-fetch the latest release, install `libusb`, unmount Sony volumes, flash your camera, and verify `--diag` (macOS hardware path credited to `@wenxixixi-miao`).

@@ -4,6 +4,31 @@
 
 ---
 
+## [V5.5.0-SELDv1] - 2026-12-14（佳能級原生機身直出雙重曝光 ＋ 40% 半透明鬼影取景疊層 ＋ 同步 VSync 翻頁掛鉤 AF-C 零閃爍 ＋ EVF 支援｜⚠️ 2019 批次尚未實機測試）
+
+- **全新「雙重曝光（`DoubleExp_2019/2021.mod` ＋ `dexp_worker.elf`）」Tab 7 第 11 模組**：
+  - 零 `mpr_monio`／零 `mwf_monio`／零 `IFSYS` 掃卡，直接掛鉤 `libmpr.so :: MprIf::WriteStill` 於記憶體內完成 2 張合成並原地寫回，直出清晰 `1616×1080`（`Q=92`、Sony 原生 Baseline SOF0 + YUV 4:2:2 `H2V1` + 保留原廠 162B `APP1` 與 `thum_sz` 對齊），無需重插卡即可於機身 `▶` 順暢回放。
+  - 內建佳能 5 種混合模式（`濾色 Screen` / `明亮 Lighten` / `平均 Average` / `加法 Add` / `黑暗 Darken`）與兩種拍完行為（`單次拍完停` 經 `DOFF` 握手自動切回 Tab 7「關閉」並卸載雙 Hook ／ `連續兩張組`）。
+- **全新 Live View 40% 原生半透明鬼影取景疊層（`取景疊層：半透明40% | 關閉`）**：
+  - 嚴守 `E0297/E0298` 硬體安全紅線（絕不外部開啟 `/dev/stream`），於 `im.elf` 內直讀已映射雙緩衝 `640×480` RGBA4444 OSD（`23a80000`/`23b16000`），輸出 `540×480`（`x=[50..590)` 1:1 幾何對齊）2×2 Bayer 抖動 `A=6`（40% 簽名透明度）鬼影，Sony HUD 零遮擋、進 `MENU` 自動暫隱、第 2 張快門落即清。
+  - **同步 VSync 翻頁掛鉤（`libObj.so :: VdfIf::update_osd`，2019 `+0x70ab9a`／2021 `+0x70ab22`）**：在 GPU `PPF` 畫完後台緩衝、VPH `ch53` 翻頁前同步補繪鬼影並 `dsb` 排空寫緩衝，2021 實機驗證 **AF-C 60fps 連焦全程零閃爍、EVF 眼感切換正常**（僅初現瞬間因黑屏／自動檢視過渡輕閃 2 下）。
+- **⚠️ 2019 早期出廠批次提示**：`DoubleExp_2019.mod` 雖已完成零售版 2019 `libmpr.so`／`libObj.so` 偏移與 12B 前導逐字節靜態核驗，但**尚未於 2019 實體機進行實測**；2019 機主請謹慎體驗或先使用穩定版 `V5.4.6-SKer`。
+
+---
+
+## [V5.4.6-SKer] - 2026-12-13（靜音快門解鎖 `SilentShutterUnlock` ＋ PR #35 關機原廠 ISP 還原加固）
+
+- 新增 `SilentShutterUnlock_2019/2021.mod`（零 `mprotect`、零 `/dev/mem`，解鎖靜音快門下 PP / 相片效果 / HDR·DRO / 多框降噪 / Auto·SCN，保留閃光燈原廠安全灰顯）。
+- 完整合入 `@miaodaxia80-droid` **PR #35**（關機原廠 ISP 還原加固 ＋ `SafeReset` 共用鎖 ＋ 本機校準快照）與三語 10-bit 4:2:2 錄影設定指南。
+
+---
+
+## [V5.4.5 Universal] - 2026-12-09（Issue #34 關機 Hook 保活與防抖競態鎖存熱修）
+
+- 修復二級快門選單切換關閉時不卸載關機 Hook 保活與 `KEY_POWER_OFF` 防抖覆寫競態（Issue #34），並補齊 Win-NoWSL 包內 `tools/build_autoexec_hook.py`（Issue #36）。
+
+---
+
 ## [V5.4.4 Universal] - 2026-12-08（SD `/SOUNDS/` 5 槽免轉碼 `.wav` 自訂快門音 ＋ 統一 Priority=2 零漏響 ＋ 單／連拍門控 ＋ FastBoot 極速開機）
 
 - **新增 SD 卡 `/SOUNDS/` 5 槽免轉碼 `.wav` 自訂快門音（`freekb.c` + `shutter_sound.c` + `core_qemu.c`）**：

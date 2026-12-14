@@ -239,7 +239,6 @@ static const char *tr_text(const char *s, int lang) {
     if (!ml_strcmp(s, "選擇音效"))       return lang == LANG_ZH_CN ? "选择音效" : "Select Sound";
     if (!ml_strcmp(s, "內建"))           return lang == LANG_ZH_CN ? "内置" : "Built-in";
     if (!ml_strcmp(s, "SD 卡"))          return lang == LANG_ZH_CN ? "SD 卡" : "SD Card";
-    if (!ml_strcmp(s, "解鎖 S-Log / PP")) return lang == LANG_ZH_CN ? "解锁 S-Log / PP" : "S-Log / PP Unlock";
     if (!ml_strcmp(s, "分頁圖示外觀"))   return lang == LANG_ZH_CN ? "分页图标外观" : "Mods Tab Icon";
     if (!ml_strcmp(s, "選單全觸控"))     return lang == LANG_ZH_CN ? "菜单全触控" : "Menu Touch";
     if (!ml_strcmp(s, "螢幕 60fps"))     return lang == LANG_ZH_CN ? "屏幕 60fps" : "Rear LCD 60fps";
@@ -264,6 +263,16 @@ static const char *tr_text(const char *s, int lang) {
     /* SafeReset popup options */
     if (!ml_strcmp(s, "確認還原"))       return lang == LANG_ZH_CN ? "确认还原" : "Reset Now";
     if (!ml_strcmp(s, "取消"))           return lang == LANG_ZH_CN ? "取消" : "Cancel";
+    /* OpenGate32 submenu labels & options */
+    if (!ml_strcmp(s, "片門模式"))       return lang == LANG_ZH_CN ? "片门模式" : "Sensor Gate";
+    if (!ml_strcmp(s, "5.1K 真4K"))      return lang == LANG_ZH_CN ? "5.1K 真4K" : "5.1K True 4K";
+    if (!ml_strcmp(s, "6K 全片門"))      return lang == LANG_ZH_CN ? "6K 全片门" : "6K Reg01 Full";
+    if (!ml_strcmp(s, "全幅 2K"))        return lang == LANG_ZH_CN ? "全幅 2K" : "Full-FOV 2K";
+    if (!ml_strcmp(s, "輸出畫布"))       return lang == LANG_ZH_CN ? "输出画布" : "Canvas Format";
+    if (!ml_strcmp(s, "變形 3:2(穩)"))   return lang == LANG_ZH_CN ? "变形 3:2(稳)" : "Anamorphic 3:2";
+    if (!ml_strcmp(s, "原生 3:2 4K"))    return lang == LANG_ZH_CN ? "原生 3:2 4K" : "Native 3:2 4K";
+    if (!ml_strcmp(s, "全幅幀率"))       return lang == LANG_ZH_CN ? "全幅帧率" : "M10 Timing";
+    if (!ml_strcmp(s, "原廠自動"))       return lang == LANG_ZH_CN ? "原厂自动" : "Stock Auto";
     /* DisplayCal (VPH LCD 3x3 CCM) 5 radio options */
     if (!ml_strcmp(s, "Apple P3 去綠"))  return lang == LANG_ZH_CN ? "Apple P3 去绿" : "Apple P3";
     if (!ml_strcmp(s, "D65 標準中性"))   return lang == LANG_ZH_CN ? "D65 标准中性" : "D65 Neutral";
@@ -300,6 +309,19 @@ static const char *tr_text(const char *s, int lang) {
     if (!ml_strcmp(s, "100% 全效"))      return lang == LANG_ZH_CN ? "100% 全效" : "100% Full";
     if (!ml_strcmp(s, "75% 適中"))       return lang == LANG_ZH_CN ? "75% 适中" : "75% Med";
     if (!ml_strcmp(s, "50% 輕微"))       return lang == LANG_ZH_CN ? "50% 轻微" : "50% Light";
+    /* DoubleExp submenu labels & options */
+    if (!ml_strcmp(s, "雙重曝光"))       return lang == LANG_ZH_CN ? "双重曝光" : "Double Exp";
+    if (!ml_strcmp(s, "混合模式"))       return lang == LANG_ZH_CN ? "混合模式" : "Blend Mode";
+    if (!ml_strcmp(s, "拍完行為"))       return lang == LANG_ZH_CN ? "拍完行为" : "After Shot";
+    if (!ml_strcmp(s, "濾色"))           return lang == LANG_ZH_CN ? "滤色" : "Screen";
+    if (!ml_strcmp(s, "明亮"))           return lang == LANG_ZH_CN ? "明亮" : "Lighten";
+    if (!ml_strcmp(s, "平均"))           return lang == LANG_ZH_CN ? "平均" : "Average";
+    if (!ml_strcmp(s, "加法"))           return lang == LANG_ZH_CN ? "加法" : "Add";
+    if (!ml_strcmp(s, "黑暗"))           return lang == LANG_ZH_CN ? "黑暗" : "Darken";
+    if (!ml_strcmp(s, "單次拍完停"))     return lang == LANG_ZH_CN ? "单次拍完停" : "Single Shot";
+    if (!ml_strcmp(s, "連續兩張組"))     return lang == LANG_ZH_CN ? "连续两张组" : "Continuous";
+    if (!ml_strcmp(s, "取景疊層"))       return lang == LANG_ZH_CN ? "取景叠层" : "Ghost Overlay";
+    if (!ml_strcmp(s, "半透明40%"))      return lang == LANG_ZH_CN ? "半透明40%" : "40% Ghost";
     /* FilmSimLUT badge fallback */
     if (!ml_strcmp(s, "原廠關閉"))       return lang == LANG_ZH_CN ? "原厂关闭" : "Stock OFF";
     return s;
@@ -373,11 +395,15 @@ static int node_int_prop(Node *n, int32_t prop, int32_t *out) {
  * (a fresh v2 install, QEMU) those resources are empty and the tab has no icon, so the tab then
  * uses the sixth tab's icon instead. The hook is looked up at the live libObj.so base. */
 static int mtl_present(void) {
+#ifdef MLV2_TARGET_A6100
+    return 0;   /* a6100 has no v1 ModsTabLook hook; always use the sixth tab's icon */
+#else
     if (!core_libobj_ok) return 0;
     uint32_t base = REF_LIBOBJ_BASE + core_libobj_bias;
-    /* Check both 2019 rev (+0x79d526) and 2021 rev (+0x79d4b6) on A6400 & A6100. */
+    /* Check both ILCE-6400 FW 2.00 (2019 rev: +0x79d526) and FW 2.00 (2021 rev: +0x79d4b6). */
     return *(volatile uint32_t *)(base + 0x79d526u + 2u) == 0xf000f8dfu ||
            *(volatile uint32_t *)(base + 0x79d4b6u + 2u) == 0xf000f8dfu;
+#endif
 }
 
 static int node_resid_prop(Node *n, int32_t prop, uint32_t *out) {
@@ -1082,10 +1108,10 @@ static const char *state_text_top(Ctx *c, const Mod *m, int lang) {
 #define REF_EV_CTOR      0x060bc938u
 #define REF_EVMGR_PUSH   0x067f8c49u
 #elif defined(MLV2_TARGET_A6100)
-#define REF_EVMGR_DIRECT (REF_LIBOBJ_BASE + 0x1425c60u) /* g_pEvtMgr */
-#define REF_OP_NEW       (REF_LIBOBJ_BASE + 0x000fd974u) /* _Znwj@plt */
-#define REF_EV_CTOR      (REF_LIBOBJ_BASE + 0x00840fedu) /* Event::Event(ulong, uchar, uchar) */
-#define REF_EVMGR_PUSH   (REF_LIBOBJ_BASE + 0x00842599u) /* EventManager::push(Event*, bool) */
+#define REF_EVMGR_DIRECT (REF_LIBOBJ_BASE + 0x1425c70u)
+#define REF_OP_NEW       (REF_LIBOBJ_BASE + 0x000fd974u)
+#define REF_EV_CTOR      (REF_LIBOBJ_BASE + 0x00840f7du)
+#define REF_EVMGR_PUSH   (REF_LIBOBJ_BASE + 0x00842529u)
 #else
 #define REF_EVMGR_SLOT   0x07089044u
 #define REF_OP_NEW       0x05e15974u
@@ -1098,26 +1124,37 @@ static int post_menu_key(void) {
     uint32_t b = core_libobj_bias;
 #ifdef MLV2_TARGET_A6100
     uint32_t mgr = *(volatile uint32_t *)(REF_EVMGR_DIRECT + b);
-    uint32_t ev_shift = 0u;
-    uint32_t w21 = *(volatile uint32_t *)(REF_LIBOBJ_BASE + 0x00842528u + b);
-    uint32_t w19 = *(volatile uint32_t *)(REF_LIBOBJ_BASE + 0x00842598u + b);
-    if ((w21 == 0x41f0e92du || w21 == 0xf000f8dfu) && !(w19 == 0x41f0e92du || w19 == 0xf000f8dfu))
-        ev_shift = 0x70u;
 #else
     uint32_t slot = *(volatile uint32_t *)(REF_EVMGR_SLOT + b);
     uint32_t mgr = slot ? *(volatile uint32_t *)slot : 0u;
-    uint32_t ev_shift = 0u;
 #endif
     if (!mgr) return 0;
     void *ev = ((void *(*)(uint32_t))(REF_OP_NEW + b))(16u);
     if (!ev) return 0;
-    ((void (*)(void *, uint32_t, uint8_t, uint8_t))(REF_EV_CTOR - ev_shift + b))(ev, KEY_MENU_EVENT, 4u, 1u);
-    ((void (*)(uint32_t, void *, uint32_t))(REF_EVMGR_PUSH - ev_shift + b))(mgr, ev, 1u);
+    ((void (*)(void *, uint32_t, uint8_t, uint8_t))(REF_EV_CTOR + b))(ev, KEY_MENU_EVENT, 4u, 1u);
+    ((void (*)(uint32_t, void *, uint32_t))(REF_EVMGR_PUSH + b))(mgr, ev, 1u);
     return 1;
+}
+
+/* Allow a submenu mod (e.g. DoubleExp Single-shot mode) to self-disable cleanly on the UI thread
+ * by writing magic "DOFF" (0x444f4646) to __smod_bss+16. */
+static void sync_self_off(Ctx *c) {
+    for (uint32_t i = 0; i < c->mod_count; i++) {
+        Mod *m = &c->mods[i];
+        if (m->enabled && m->kind == KIND_V2 && m->sub_count > 0u &&
+            m->addr && m->map_size >= m->code_size + 20u) {
+            volatile uint32_t *so = (volatile uint32_t *)(m->addr + m->code_size + 16u);
+            if (*so == 0x444f4646u /* "DOFF" */) {
+                *so = 0u;
+                toggle(m);
+            }
+        }
+    }
 }
 
 static void refresh_rows(Ctx *c, uint32_t menu, int clear_unused) {
     if (!menu || *(volatile uint32_t *)(menu + 0x1f0u) != 7u) return;
+    sync_self_off(c);
     typedef void (*set_text_t)(void *, const char *);
     set_text_t set_text = (set_text_t)VIEW(MLV2_SET_TEXT);
     int lang = get_ui_lang(c);
@@ -1517,7 +1554,11 @@ static void menu_switch_view(Ctx *c, uint32_t menu, int32_t new_sub_mod, uint32_
         c->pages[p].selected_idx = (p == pg) ? (int32_t)(rw + 1u) : 1;
     *(volatile uint32_t *)(menu + 0x1f4u) = pg + 1u;
     *(volatile uint32_t *)(menu + 0x1f8u) = rw;
+#ifdef MLV2_TARGET_A6100
+    refresh_rows(c, menu, 1);
+#else
     ((void (*)(uint32_t, uint32_t))VIEW(MLV2_MENU_REFRESH))(menu, 0u);
+#endif
 }
 
 static void popup_apply_option(Ctx *c, uint32_t opt_idx) {
@@ -1548,6 +1589,7 @@ static void popup_apply_option(Ctx *c, uint32_t opt_idx) {
 static int core_before_enter(uint32_t menu, uint32_t leaf) {
     Ctx *c = ctx_get();
     if (!c) return -1;
+    sync_self_off(c);
     if (c->popup_opening) {
         c->popup_opening = 0u;
         return -1; /* pass through to original PAS_MenuListTab::enter_selected */
@@ -1690,7 +1732,7 @@ static int core_before_enter(uint32_t menu, uint32_t leaf) {
             c->popup_armed = 0u;
             c->popup_opening = 1u;
             for (uint32_t k = 0; k < SMOD_SUBMENU_MAX_OPTS; k++) c->popup_lbl_ids[k] = 0u;
-            int rc = ((int (*)(uint32_t, uint32_t))VIEW((MLV2_REF_VIEW_BASE + MLV2_OPEN_ITEM_OFF) | 1u))(menu, leaf);
+            int rc = ((int (*)(uint32_t, uint32_t))VIEW(0x15b92044u | 1u))(menu, leaf);
             c->popup_opening = 0u;
             if (rc > 0) {
                 uint32_t popup = menu + 0xfb20u;

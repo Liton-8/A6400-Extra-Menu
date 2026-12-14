@@ -21,8 +21,9 @@
 </p>
 
 <p>
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 下载 A6400 V5.4.4 最新版</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.1-a6100-universal"><b>📷 A6100 V5.3.1 Universal（2019+2021 已升级）</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 下载 A6400 V5.5.0-SELDv1 最新版</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.6-sker"><b>🛡️ V5.4.6-SKer（双批次稳定版）</b></a> &nbsp;|&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal"><b>📷 A6100 V5.3.2 Universal（S-Log/PP 解锁）</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal"><b>👆 V5.2.7（最后支持菜单触控版）</b></a> &nbsp;|&nbsp;
   <a href="#-内置-10-款胶片模拟全家福对比"><b>🎨 10 款胶片样片</b></a> &nbsp;|&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.4.4-universal/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip"><b>🩺 原厂色彩还原包</b></a> &nbsp;|&nbsp;
@@ -34,6 +35,12 @@
 </p>
 
 </div>
+
+> [!WARNING]
+> **✨ 最新正式版 [`V5.5.0-SELDv1`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.5.0-seldv1)（佳能级原生双重曝光 ＋ 40% 半透明鬼影叠层 ＋ AF-C 同步 VSync 零闪烁）— ⚠️ 2019 早期出厂批次未实机验证提示**
+> - **2021 出厂批次（FW 2.00）**：已完成完整冷开机与实拍验收（双重曝光 5 模式机身直出、40% 半透明鬼影 1:1 对位、AF-C 追焦零闪烁、EVF 切换、单次拍完自动切回关闭、静音快门解锁全过）。
+> - **⚠️ 2019 早期出厂批次（FW 2.00）尚未上机试验**：`DoubleExp_2019.mod` 虽已完成零售版 2019 `libmpr.so`／`libObj.so` 偏移与 12B 前导逐字节静态核验，但**目前尚未在 2019 实体机上进行实机测试**！2019 批次玩家请谨慎评估，或优先使用 [`v5.4.6-sker`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.6-sker)；若测试遇任何异常，BootGuard 会自动保护，拔卡或 `--rollback` 即可安全恢复原厂，欢迎开 Issue 反馈实测结果。
+> - **双重曝光已知说明**：成片为 `1616×1080` 机身直出清晰预览（因保留原厂 6000×4000 EXIF 标记暂不支持回放放大）；仅支持 JPEG / RAW+JPEG；鬼影初现瞬间因黑屏／自动检视过渡会轻闪 2 下，AF-C 追焦与 EVF 全程不闪。
 
 > [!TIP]
 > **🍎 macOS 用户免 Windows / 免 WSL2**：直接把 [`skills/macos-install/SKILL.md`](skills/macos-install/SKILL.md) 链接丢给你的 AI（Claude Code / Antigravity / Cursor / Codex / Hermes 等），让 AI 帮你全自动拉取最新 Release、装 `libusb`、卸载相机卷并完成刷机与 `--diag` 验收（macOS 实机路径致谢 `@wenxixixi-miao`）。
