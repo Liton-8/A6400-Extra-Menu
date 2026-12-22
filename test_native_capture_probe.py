@@ -40,8 +40,14 @@ if fault in ('startup_late_history','startup_stale_reply'):
 if fault=='startup_never_quiet':
  for i in range(45):
   print('[MSV] startup diagnostic',flush=True);time.sleep(.03)
+pending_overflow=b''
 for command in sys.stdin:
  (root/'command-at').write_text(str(time.monotonic()))
+ if pending_overflow:
+  sys.stdout.buffer.write(pending_overflow)
+  sys.stdout.buffer.flush()
+  pending_overflow=b''
+  continue
  args=command.strip().split();verb=args[2]
  header='MprFileIf : '+('FFirst [pathname]' if verb=='FFirst' else "FNext ['c' to cancel]")
  if verb=='FFirst':directory=args[3]
@@ -227,8 +233,11 @@ for command in sys.stdin:
    sys.stdout.buffer.write(data[:9]);sys.stdout.buffer.flush();time.sleep(.06)
    sys.stdout.buffer.write(data[9:]);sys.stdout.buffer.flush()
   elif fault=='prompt_joined_split_overflow':
-   sys.stdout.buffer.write(data[:-5]);sys.stdout.buffer.flush();time.sleep(.005)
-   sys.stdout.buffer.write(data[-5:]);sys.stdout.buffer.flush()
+   # Split OVER|FLOW across requests. Timed pipe writes can reach the same read.
+   cut=data.rindex(b'FLOW\n')
+   pending_overflow=data[cut:]
+   sys.stdout.buffer.write(data[:cut])
+   sys.stdout.buffer.flush()
   else:sys.stdout.buffer.write(data);sys.stdout.buffer.flush()
   if fault=='prompt_joined_eof':sys.exit(0)
  elif fault=='prompt_suffix':print('MON>still busy/error',flush=True)
