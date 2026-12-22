@@ -703,8 +703,10 @@ int main(void) {
             src = Path(td) / "test_ss_poff.c"
             exe = Path(td) / "test_ss_poff"
             src.write_text(harness, encoding="utf-8")
+            # Match build_tab7.sh. The host harness does not link embedded PCM data.
             subprocess.run(
-                [cc, "-O2", "-Wno-unused-function", "-I", str(REPO_ROOT), str(src), "-o", str(exe)],
+                [cc, "-O2", "-DSS_EXTERNAL_PCM", "-Wno-unused-function",
+                 "-I", str(REPO_ROOT), str(src), "-o", str(exe)],
                 check=True,
             )
             res = subprocess.run([str(exe)], check=True, capture_output=True, text=True)
