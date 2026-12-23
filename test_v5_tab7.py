@@ -28,6 +28,7 @@ class V5Tab7Tests(unittest.TestCase):
             "mlv2/mlv2_guard.c",
             "mlv2/package.py",
             "mods/film_sim_tab7.c",
+            "mods/film_sim_color_math.h",
             "mods/sd_raw_reader.h",
             "mods/film_sim_tab7_data.h",
             "mods/sd_lut_pack.c",
@@ -340,6 +341,45 @@ int main(void) {
         self.assertIn("call_entry(m->addr + m->sub_cfg_off, 2);", row)
         self.assertIn('ml_log("ss_pass"', row)
         self.assertIn("refresh_rows(c, menu, 0);\n                return 0;", row)
+
+    def test_film_sim_color_math(self):
+        cc = shutil.which("cc") or shutil.which("clang") or shutil.which("gcc")
+        if not cc:
+            self.skipTest("no host C compiler available")
+        harness = r'''
+#include "v5-tab7/mods/film_sim_color_math.h"
+#include <assert.h>
+#include <string.h>
+
+int main(void) {
+    const int16_t identity[9] = {1024, 0, 0, 0, 1024, 0, 0, 0, 1024};
+    const int16_t gray[9] = {218, 732, 74, 218, 732, 74, 218, 732, 74};
+    const int16_t balanced[9] = {1070, 0, 0, 0, 1050, 0, 0, 0, 950};
+    int16_t result[9];
+
+    for (int v = 0; v < 1024; ++v)
+        assert(adjust_tone_10(v, 0, 0, 0) == v);
+    assert(adjust_tone_10(768, 2, 0, 0) == 800);
+    assert(adjust_tone_10(256, 0, 2, 0) == 288);
+    assert(adjust_tone_10(768, 0, 0, -2) == 736);
+
+    for (int i = 0; i < 4; ++i)
+        assert(blend_val(0, 1024, i) == 1024 - 256 * i);
+    tune_matrix9(identity, gray, 0, 3, 0, 0, result);
+    assert(memcmp(result, gray, sizeof result) == 0);
+    tune_matrix9(identity, identity, 0, 0, 2, -1, result);
+    assert(memcmp(result, balanced, sizeof result) == 0);
+    return 0;
+}
+'''
+        with tempfile.TemporaryDirectory() as td:
+            exe = Path(td) / "test_color_math"
+            subprocess.run(
+                [cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-I", str(REPO_ROOT),
+                 "-x", "c", "-", "-o", str(exe)],
+                input=harness, text=True, check=True, timeout=30,
+            )
+            subprocess.run([str(exe)], check=True, timeout=10)
 
     def test_film_sim_poweroff_blocks_pending_and_inflight_writes(self):
         cc = shutil.which("cc") or shutil.which("clang") or shutil.which("gcc")
